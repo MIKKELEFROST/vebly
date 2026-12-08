@@ -95,6 +95,57 @@ $$('[data-tl]').forEach(sec => {
   }, 0.35);
 });
 
+/* ---------- trend: the line draws itself, the bars grow; a crosshair with the week's number on hover, tap and arrow keys ---------- */
+$$('[data-cpc]').forEach(sec => {
+  const plot = $('[data-cpc-plot]', sec), svg = $('.sx-cpc__svg', sec), cross = $('[data-cpc-cross]', sec);
+  const d = plot.dataset, vals = d.values.split(',').map(Number), names = d.names.split('|'), at = +d.at, max = +d.max, n = vals.length;
+  const hdot = $('.sx-cpc__hdot', cross), tv = $('[data-cpc-v]', cross), tw = $('[data-cpc-w]', cross);
+  const num = x => x.toFixed(2).replace('.', ',');
+  let cur = -1;
+  const show = i => {
+    cur = Math.round(clamp(i, 0, n - 1));
+    const x = cur / (n - 1) * 100;
+    cross.style.left = x + '%';
+    hdot.style.top = (1 - vals[cur] / max) * 100 + '%';
+    tv.textContent = `${num(vals[cur])} ${d.unit}`;
+    tw.textContent = `Uge ${cur + 1} · ${cur <= at ? names[0] : names[1]}`;
+    cross.classList.toggle('is-b', cur > at);
+    cross.classList.toggle('is-left', x > 66);
+    cross.classList.add('is-on');
+  };
+  const hide = () => { cross.classList.remove('is-on'); cur = -1; };
+  const fromX = e => { const r = plot.getBoundingClientRect(); show((e.clientX - r.left) / r.width * (n - 1)); };
+  plot.addEventListener('pointermove', fromX);
+  plot.addEventListener('pointerdown', fromX);
+  plot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  document.addEventListener('pointerdown', e => { if (cur >= 0 && !plot.contains(e.target)) hide(); });
+  plot.addEventListener('focus', () => show(cur < 0 ? at : cur));
+  plot.addEventListener('blur', hide);
+  plot.addEventListener('keydown', e => {
+    const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (k) { e.preventDefault(); show((cur < 0 ? at : cur) + k); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); show(e.key === 'Home' ? 0 : n - 1); }
+    else if (e.key === 'Escape') hide();
+  });
+
+  if (!motion) return sec.classList.add('is-done');
+  const res = $('[data-cpc-res]', sec);
+  if (res) inView(res, () => res.classList.add('is-in'), 0.35);
+  const items = $$('.sx-cpc__val, .sx-cpc__dot, .sx-cpc__mark, .sx-cpc__pill, .sx-cpc__avg', plot).map(el => ({ el, x: parseFloat(el.style.left) / 100 }));
+  inView(plot, () => {
+    const t0 = performance.now(), dur = 2400;
+    const frame = t => {
+      const k = clamp((t - t0) / dur), p = ease(k);
+      svg.style.clipPath = `inset(0 ${((1 - p) * 100).toFixed(2)}% 0 0)`;
+      items.forEach(o => { if (p >= o.x - 0.01) o.el.classList.add('is-shown'); });
+      if (k < 1) return requestAnimationFrame(frame);
+      svg.style.clipPath = '';
+      sec.classList.add('is-done');
+    };
+    requestAnimationFrame(frame);
+  }, 0.4);
+});
+
 /* ---------- marquee: two bands of words, opposite ways; faster while scrolling, slow under the mouse ---------- */
 $$('[data-mq]').forEach(sec => {
   if (!motion) return;

@@ -18,6 +18,8 @@ services/<slug>/      One page per service (generated): google-ads, meta-ads, go
 services/index.html   /services: every service on one page (scripts/services/pages/services.mjs)
 services/webshop/     Webshop on Shopify with its price calculator (scripts/services/pages/webshop.mjs)
 resultater/           Customers and reviews (scripts/services/pages/resultater.mjs; customers in partnere.mjs)
+viden/                Articles. viden/historien-om-google-css: the history of Google CSS from Froogle to the DMA
+                      (scripts/services/pages/google-css-historie.mjs, facts per google-css-fakta.md, sources on the page)
 scripts/services/     data.mjs (all copy for the front page and service pages), build.mjs, og.mjs
 assets/css/main.css   All styles (colours and type as CSS variables at the top)
 assets/js/content.js  Copy for the lists and pop-ups on /services/hjemmesider (included items, add-ons, FAQ),
@@ -57,6 +59,8 @@ assets/og/            Share images for the front page and the other service page
 /services/webshop          Webshop on Shopify with the price calculator (scripts/services/pages/webshop.mjs)
 /resultater                Review scores and the real customers; real cases when there are some
                            (scripts/services/pages/resultater.mjs)
+/viden/historien-om-google-css  Article: the history of Google CSS, with contents, timeline, sources, Spørgsmål and
+                           Kontakt (scripts/services/pages/google-css-historie.mjs)
 ```
 
 The copy for the front page and the service pages is in `scripts/services/data.mjs` (each page's showcase is in
