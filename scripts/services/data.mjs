@@ -274,7 +274,19 @@ export const pages = [
     ],
     contact: 'Fortæl os om din webshop, så ser vi, om det kan betale sig, og svarer inden for 24 timer.',
     placeholder: 'Hvilken webshop har du, og hvad bruger du på Google Shopping om måneden?',
-    layout: ['showcase', 'compare', 'band', 'timeline', 'faq', 'grid'],
+    layout: ['showcase', 'compare', 'trend', 'band', 'timeline', 'faq', 'grid'],
+    // The click price week by week, before and after the switch (lib.trend). Made-up numbers around the allowed
+    // example 5,00 → 4,00 kr. (google-css-fakta.md); the small print stays with the chart. The drop takes two
+    // weeks, not one day: the switch can take up to 14 days ("sker med det samme" is not allowed).
+    trend: {
+      kicker: 'Før og efter skiftet', h2: ['Uge for uge.', 'Samme klik, lavere pris.'],
+      lead: 'Sådan kan din gennemsnitlige klikpris se ud, når dine annoncer skifter fra Googles egen CSS til Webleads Shopping. Auktionen bestemmer stadig prisen.',
+      values: [5.08, 4.94, 5.12, 4.97, 5.05, 4.9, 5.1, 5.02, 4.55, 4.12, 3.96, 4.08, 3.93, 4.03, 3.97, 4.05],
+      switchAt: 8, settled: 10, max: 6, step: 2, unit: 'kr.', xTicks: [4, 8, 12],
+      names: ['Med Googles egen CSS', 'Med Webleads Shopping'], labels: ['ca. 5,00 kr.', 'ca. 4,00 kr.'],
+      marker: 'Skift til Webleads Shopping',
+      note: 'Eksempel med opdigtede tal: klikpris ca. 5,00 kr. uden og ca. 4,00 kr. med Webleads Shopping, hvis margenen hos Googles egen CSS er ca. 20%. Google oplyser ikke marginens størrelse; 20% er branchens skøn. Skiftet træder i kraft inden for op til 14 dage, og hvor meget du får ud af det, afhænger af auktionen.'
+    },
     compare: {
       h2: ['Samme annoncer.', 'Billigere klik.'],
       lead: 'Det eneste, der skifter, er den CSS, dine annoncer bliver vist gennem.',

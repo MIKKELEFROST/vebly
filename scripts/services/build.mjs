@@ -83,13 +83,13 @@ if (want('forside')) {
 // one list of the other services (track or grid). The kinds give the menu and the analytics names.
 const DEFAULT_LAYOUT = ['showcase', 'price', 'cards', 'track', 'faq'];
 const KIND = {
-  showcase: 'eksempel', statement: 'pointe', compare: 'uden-med', facts: 'fakta', marquee: 'ord',
+  showcase: 'eksempel', statement: 'pointe', compare: 'uden-med', facts: 'fakta', marquee: 'ord', trend: 'kurve',
   price: 'pris', receipt: 'pris', band: 'pris', cards: 'saadan', timeline: 'saadan',
   faq: 'faq', faqSplit: 'faq', track: 'services', grid: 'services'
 };
 const MENU = { eksempel: ['Eksempel', '#eksempel'], pris: ['Det får du', '#pris'], saadan: ['Sådan foregår det', '#saadan'], faq: ['Spørgsmål', '#faq'] };
 // These need assets/css/sections.css and assets/js/sections.js
-const NEW = new Set(['statement', 'compare', 'facts', 'marquee', 'receipt', 'band', 'timeline', 'faqSplit', 'grid']);
+const NEW = new Set(['statement', 'compare', 'facts', 'marquee', 'trend', 'receipt', 'band', 'timeline', 'faqSplit', 'grid']);
 
 const layoutOf = p => {
   const L = p.layout || DEFAULT_LAYOUT, kinds = L.map(k => KIND[k]);
@@ -107,6 +107,7 @@ const render = {
   compare: p => lib.compare(p),
   facts: p => lib.facts(p),
   marquee: p => lib.marquee(p),
+  trend: p => lib.trend(p),
   price: p => price(p),
   receipt: p => lib.receipt(p),
   band: p => lib.band(p),

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, services, pages, front, segments, groups, short } from './data.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const V = { css: '20261208a', js: '20261109a' };
+export const V = { css: '20261208a', js: '20261208a' };
 export const GENERATED = '<!-- Genereret af scripts/services/build.mjs (indhold i scripts/services/). Ret der, ikke her. -->';
 
 /* What the visitor sells: the tabs above the menu (data.mjs → segments, assets/js/segment.js) */
@@ -662,6 +662,71 @@ export function timeline(p) {
         </ol>
         <span class="sx-tl__end" aria-hidden="true"><i></i>${esc(f.end || 'Så kører det')}</span>
       </div>
+    </section>`;
+}
+
+// trend: one number over time with a moment that changes it, fx the click price before and after a switch.
+// A made-up example, so it always carries the Eksempel tag and the page's own small print (p.trend.note).
+// The line is an SVG stretched over the plot (vector-effect keeps it 2px); dots, labels and the marker are
+// HTML placed in % on top, so the text never stretches. sections.js draws it in and adds the crosshair.
+export function trend(p) {
+  const t = p.trend, v = t.values, n = v.length, at = t.switchAt - 1;
+  const X = i => +(i / (n - 1) * 100).toFixed(2), Y = x => +((1 - x / t.max) * 100).toFixed(2);
+  const num = x => x.toFixed(2).replace('.', ',');
+  const pts = (a, b) => v.slice(a, b).map((x, j) => `${X(a + j)},${Y(x)}`).join(' ');
+  const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const ticks = []; for (let k = 0; k <= t.max; k += t.step) ticks.push(k);
+  const weeks = [1, ...t.xTicks, n];
+  const phase = i => i <= at ? t.names[0] : t.names[1];
+  const lbl = `${t.kicker}. ${t.names[0]}: ${t.labels[0]} pr. klik i uge 1 til ${t.switchAt}. ${t.marker} i uge ${t.switchAt}. ${t.names[1]}: ${t.labels[1]} pr. klik fra uge ${t.settled}. Eksempel med opdigtede tal.`;
+  return `<section id="kurve" class="sx sx-cpc" data-sec="kurve" data-cpc>
+      <div class="sec-head" data-reveal="0">
+        <div class="sec-head__title">
+          <div class="kicker">${esc(t.kicker)}</div>
+          ${h2(t.h2)}
+        </div>
+        ${lead(t.lead)}
+      </div>
+      <figure class="sx-cpc__fig" data-reveal="1" style="--sw:${X(at) / 100}">
+        <div class="sx-cpc__top">
+          <span class="tag-eks">Eksempel</span>
+          <ul class="sx-cpc__keys">
+            <li><i class="sx-cpc__key"></i>${esc(t.names[0])}</li>
+            <li><i class="sx-cpc__key sx-cpc__key--b"></i>${esc(t.names[1])}</li>
+          </ul>
+        </div>
+        <div class="sx-cpc__chart">
+          <div class="sx-cpc__y" aria-hidden="true">
+            ${ticks.map(k => `<span style="top:${Y(k)}%">${k} ${esc(t.unit)}</span>`).join('')}
+          </div>
+          <div class="sx-cpc__plot" data-cpc-plot tabindex="0" role="img" aria-label="${esc(lbl)}"
+               data-values="${v.join(',')}" data-names="${esc(t.names.join('|'))}" data-at="${at}" data-max="${t.max}" data-unit="${esc(t.unit)}">
+            ${ticks.map(k => `<i class="sx-cpc__grid${k === 0 ? ' is-base' : ''}" style="top:${Y(k)}%"></i>`).join('')}
+            <svg class="sx-cpc__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <polyline class="sx-cpc__line" points="${pts(0, at + 1)}"></polyline>
+              <polyline class="sx-cpc__line sx-cpc__line--b" points="${pts(at, n)}"></polyline>
+            </svg>
+            <span class="sx-cpc__mark" style="left:${X(at)}%;top:${Y(v[at])}%" aria-hidden="true"></span>
+            <span class="sx-cpc__pill" style="left:${X(at)}%" aria-hidden="true"><i></i>${esc(t.marker)}</span>
+            <span class="sx-cpc__dot" style="left:${X(at)}%;top:${Y(v[at])}%" aria-hidden="true"></span>
+            <span class="sx-cpc__dot sx-cpc__dot--b" style="left:100%;top:${Y(v[n - 1])}%" aria-hidden="true"></span>
+            <span class="sx-cpc__val" style="left:${X((at - 1) / 2)}%;top:${Y(avg(v.slice(0, at + 1)))}%" aria-hidden="true">${esc(t.labels[0])}</span>
+            <span class="sx-cpc__val sx-cpc__val--b" style="left:100%;top:${Y(v[n - 1])}%" aria-hidden="true">${esc(t.labels[1])}</span>
+            <div class="sx-cpc__cross" data-cpc-cross aria-hidden="true"><i></i><span class="sx-cpc__hdot"></span><div class="sx-cpc__tip"><b data-cpc-v></b><span data-cpc-w></span></div></div>
+          </div>
+          <div class="sx-cpc__x" aria-hidden="true">
+            ${weeks.map(w => `<span style="left:${X(w - 1)}%">Uge ${w}</span>`).join('')}
+          </div>
+        </div>
+        <figcaption class="sx-cpc__note">${esc(t.note)}</figcaption>
+        <details class="sx-cpc__table">
+          <summary>Se tallene</summary>
+          <table>
+            <thead><tr><th scope="col">Uge</th><th scope="col">Klikpris</th><th scope="col">CSS</th></tr></thead>
+            <tbody>${v.map((x, i) => `<tr><td>${i + 1}</td><td>${num(x)} ${esc(t.unit)}</td><td>${esc(phase(i))}${i === at ? ` · ${esc(t.marker)}` : ''}</td></tr>`).join('')}</tbody>
+          </table>
+        </details>
+      </figure>
     </section>`;
 }
 
