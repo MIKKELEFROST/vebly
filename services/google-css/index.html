@@ -114,6 +114,22 @@
         },
         {
           "@type": "Question",
+          "name": "Hvad kræver det?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Google Merchant Center-konto, og at du annoncerer med Shopping-annoncer eller Performance Max i Danmark eller vil gøre det. Du behøver ikke købe andet hos os eller skifte bureau. Har du flere webshops med hver sin Merchant Center-konto, sender du os id’et for hver af dem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilken adgang skal I have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Til skiftet skal vi kun bruge dit Merchant Center-id. Vi får ikke adgang til din Google Ads-konto eller dine kunder. I vores CSS Center kan vi se status og samlede tal for de Merchant Center-konti, der er koblet på Webleads Shopping. Skal vi tjekke dine kampagner og måle før og efter, deler du tallene fra Google Ads med os."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Hvorfor bliver klikket billigere?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -138,10 +154,10 @@
         },
         {
           "@type": "Question",
-          "name": "Gælder det i alle lande?",
+          "name": "Hvilke lande gælder det?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Det gælder i Danmark og en række andre lande i Europa, fx Sverige, Norge og Tyskland. Uden for de lande giver det ingen fordel. Sælger du til flere lande, tjekker vi, at de alle er med."
+            "text": "Webleads Shopping er godkendt som CSS i Danmark, og vi arbejder på Sverige, Norge, Finland og Holland. I lande, hvor Webleads Shopping ikke er med endnu, kører dine annoncer som i dag. Sælger du til flere lande, gennemgår vi dem med dig før skiftet."
           }
         },
         {
@@ -181,7 +197,7 @@
           "name": "Skal jeg skifte bureau for at bruge Webleads Shopping som CSS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nej. Det er din Merchant Center-konto, der bliver koblet på Webleads Shopping. Dine kampagner kan blive styret, som de bliver i dag."
+            "text": "Nej. Det er din Merchant Center-konto, der bliver koblet på Webleads Shopping. Dine kampagner kan blive styret, som de bliver i dag. Vil du have os til at styre dem, er det vores service Google Shopping Ads."
           }
         }
       ]
@@ -192,10 +208,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/main.css?v=20261109a">
+<link rel="stylesheet" href="/assets/css/main.css?v=20261208a">
 <link rel="stylesheet" href="/assets/css/bestil.css?v=3">
-<link rel="stylesheet" href="/assets/css/sections.css?v=20261109a">
-<link rel="stylesheet" href="/assets/css/show/google-css.css?v=20261109a">
+<link rel="stylesheet" href="/assets/css/sections.css?v=20261208a">
+<link rel="stylesheet" href="/assets/css/show/google-css.css?v=20261208a">
 <script>
   // Turn on the motion layer before first paint so revealed content never flashes,
   // and skip the intro curtain when it has already been shown on this visit.
@@ -291,6 +307,7 @@
         </div>
         <a href="#eksempel" data-roll>Eksempel</a>
         <a href="#pris" data-roll>Det får du</a>
+        <a href="#saadan" data-roll>Sådan foregår det</a>
         <a href="#faq" data-roll>Spørgsmål</a>
         <a href="#kontakt" class="nav__cta" data-magnet data-roll data-event="Menu: Kontakt">Kontakt</a>
       </nav>
@@ -324,6 +341,7 @@
           <a href="#kontakt" class="btn btn--dark" data-magnet data-burst data-roll data-event="Hero: Kom i gang gratis">Kom i gang gratis</a>
           <a href="#eksempel" class="hero__more" data-event="Hero: Se et eksempel">Se et eksempel <span>↓</span></a>
         </div>
+        <p class="hero__note" data-reveal="4">Det kræver en Merchant Center-konto. Du godkender selv skiftet, det tager op til 14 dage, og dit bureau kan fortsætte.</p>
         <!-- Review badges. Fill in the real score, count and profile link; a badge without a score stays hidden. -->
         <div class="trust" data-reveal="5" data-trust hidden>
           <a class="trust__item trust__item--google" data-review data-rating="4.9" data-reviews="29" href="" target="_blank" rel="noopener" data-event="Hero: Google-anmeldelser" hidden>
@@ -523,16 +541,35 @@
           </ul>
           <div class="sx-band__all" id="sx-band-all" data-band-all><div><ul>
             <li><span class="check" aria-hidden="true">✓</span><span><b>Tjek af din konto</b>Vi ser på din Merchant Center, dine kampagner og de lande, du sælger til.</span></li>
-            <li><span class="check" aria-hidden="true">✓</span><span><b>Lande og placeringer</b>Vi tjekker, at alle de lande, du sælger til, er med, og hvor dine annoncer bliver vist.</span></li>
-            <li><span class="check" aria-hidden="true">✓</span><span><b>Vi klarer skiftet</b>Vi sætter skiftet i gang, og du godkender det i din Merchant Center.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span><b>Lande og placeringer</b>Vi gennemgår, hvilke af dine lande Webleads Shopping dækker, og hvor dine annoncer bliver vist.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span><b>Vi klarer skiftet</b>Vi skal kun bruge dit Merchant Center-id. Vi sender anmodningen, og du godkender den i Merchant Center.</span></li>
             <li><span class="check" aria-hidden="true">✓</span><span><b>Som regel samme kampagner</b>Som regel er din Google Ads-konto, dine kampagner og dit produktfeed de samme som i dag.</span></li>
             <li><span class="check" aria-hidden="true">✓</span><span><b>Hele buddet tæller</b>Uden margin fra Googles egen CSS kommer hele dit bud med i auktionen.</span></li>
             <li><span class="check" aria-hidden="true">✓</span><span><b>Shopping og Performance Max</b>Det gælder dine produktannoncer i både Shopping og Performance Max.</span></li>
-            <li><span class="check" aria-hidden="true">✓</span><span><b>Bud og mål</b>Vi justerer bud og mål, så fordelen giver lavere klikpris, flere klik eller lidt af begge.</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span><b>Råd om bud og mål</b>Vi siger til, hvis bud og mål bør justeres efter skiftet. Du eller dit bureau bestemmer, om de ændres.</span></li>
             <li><span class="check" aria-hidden="true">✓</span><span><b>Måling før og efter</b>Fordelen står ikke på fakturaen, så vi måler klikpris, klik og salg før og efter.</span></li>
           </ul></div></div>
           <div class="sx-band__cta"><a href="#kontakt" class="btn btn--dark" data-magnet data-burst data-event="Pris: Kom i gang gratis">Kom i gang gratis →</a></div>
         </div>
+      </div>
+    </section>
+
+    <section id="saadan" class="sx sx-tl" data-sec="saadan" data-tl>
+      <div class="sec-head" data-reveal="0">
+        <div class="sec-head__title">
+          <div class="kicker">Sådan foregår skiftet</div>
+          <h2 class="h2">Tre trin.<br><span class="dim">Du godkender selv.</span></h2>
+        </div>
+        <p class="sec-head__lead">Som regel kører dine kampagner videre, mens skiftet sker.</p>
+      </div>
+      <div class="sx-tl__track" style="--n:3">
+        <div class="sx-tl__rail" aria-hidden="true"><i data-tl-fill></i></div>
+        <ol class="sx-tl__list">
+          <li class="sx-tl__step" style="--i:0"><span class="sx-tl__node" aria-hidden="true"><span>?</span></span><h3>Tjek.</h3><p>Skriv til os. Vi ser på din konto, dine lande og dit budget og siger ærligt, om det kan betale sig.</p></li>
+          <li class="sx-tl__step" style="--i:1"><span class="sx-tl__node" aria-hidden="true"><span>%</span></span><h3>Skift.</h3><p>Du sender os dit Merchant Center-id. Vi sender en anmodning fra vores CSS Center, og du godkender den i Merchant Center. Skiftet træder i kraft inden for op til 14 dage.</p></li>
+          <li class="sx-tl__step" style="--i:2"><span class="sx-tl__node" aria-hidden="true"><span>↓</span></span><h3>Opfølgning.</h3><p>Når skiftet er gennemført, står der »Af Webleads Shopping« under dine annoncer. Vi sammenligner klikpris, klik og salg før og efter og sender dig tallene.</p></li>
+        </ol>
+        <span class="sx-tl__end" aria-hidden="true"><i></i>Af Webleads Shopping</span>
       </div>
     </section>
 
@@ -544,40 +581,48 @@
           <div class="faq__a" id="faq-0"><div><p>CSS står for Comparison Shopping Service, på dansk en prissammenligningstjeneste. Efter EU’s sag mod Google i 2017 bliver Shopping-annoncer i Danmark altid vist gennem en CSS. Har du ikke valgt en anden, er det Googles egen, Google Shopping. Webleads har sin egen CSS, Webleads Shopping, som du kan vælge i stedet. <a class="faq__more" href="https://shopping.webleads.dk" data-event="Spørgsmål: Se Webleads Shopping">Se Webleads Shopping →</a></p></div></div>
         </div>
         <div class="faq__item" data-reveal="1">
-          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-1">Hvorfor bliver klikket billigere?<span class="faq__icon" aria-hidden="true">+</span></button>
-          <div class="faq__a" id="faq-1"><div><p>Googles egen CSS, Google Shopping, trækker en fast procentdel fra dit bud, før det kommer med i auktionen. Med Webleads Shopping tæller hele buddet, så det samme klik kan blive billigere, eller du kan få flere klik for samme budget. Google oplyser ikke procentdelen, men branchen anslår den til op til ca. 20%.</p></div></div>
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-1">Hvad kræver det?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-1"><div><p>En Google Merchant Center-konto, og at du annoncerer med Shopping-annoncer eller Performance Max i Danmark eller vil gøre det. Du behøver ikke købe andet hos os eller skifte bureau. Har du flere webshops med hver sin Merchant Center-konto, sender du os id’et for hver af dem.</p></div></div>
         </div>
         <div class="faq__item" data-reveal="2">
-          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-2">Skal jeg lave mine kampagner om?<span class="faq__icon" aria-hidden="true">+</span></button>
-          <div class="faq__a" id="faq-2"><div><p>Som regel ikke. Vi kobler den Merchant Center-konto, du har i dag, på Webleads Shopping, så din Google Ads-konto, dine kampagner og dit feed er de samme. Kræver det en ny konto, siger vi det, før vi går i gang.</p></div></div>
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-2">Hvilken adgang skal I have?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-2"><div><p>Til skiftet skal vi kun bruge dit Merchant Center-id. Vi får ikke adgang til din Google Ads-konto eller dine kunder. I vores CSS Center kan vi se status og samlede tal for de Merchant Center-konti, der er koblet på Webleads Shopping. Skal vi tjekke dine kampagner og måle før og efter, deler du tallene fra Google Ads med os.</p></div></div>
         </div>
         <div class="faq__item" data-reveal="3">
-          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-3">Hvilke annoncer gælder det?<span class="faq__icon" aria-hidden="true">+</span></button>
-          <div class="faq__a" id="faq-3"><div><p>Dine Shopping-annoncer, også produkterne i Performance Max. Almindelige tekstannoncer påvirkes ikke. Hvor produkterne ellers kan blive vist, fx på YouTube, gennemgår vi med dig før skiftet.</p></div></div>
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-3">Hvorfor bliver klikket billigere?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-3"><div><p>Googles egen CSS, Google Shopping, trækker en fast procentdel fra dit bud, før det kommer med i auktionen. Med Webleads Shopping tæller hele buddet, så det samme klik kan blive billigere, eller du kan få flere klik for samme budget. Google oplyser ikke procentdelen, men branchen anslår den til op til ca. 20%.</p></div></div>
         </div>
         <div class="faq__item" data-reveal="4">
-          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-4">Gælder det i alle lande?<span class="faq__icon" aria-hidden="true">+</span></button>
-          <div class="faq__a" id="faq-4"><div><p>Det gælder i Danmark og en række andre lande i Europa, fx Sverige, Norge og Tyskland. Uden for de lande giver det ingen fordel. Sælger du til flere lande, tjekker vi, at de alle er med.</p></div></div>
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-4">Skal jeg lave mine kampagner om?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-4"><div><p>Som regel ikke. Vi kobler den Merchant Center-konto, du har i dag, på Webleads Shopping, så din Google Ads-konto, dine kampagner og dit feed er de samme. Kræver det en ny konto, siger vi det, før vi går i gang.</p></div></div>
         </div>
         <div class="faq__item" data-reveal="5">
-          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-5">Hvad koster det?<span class="faq__icon" aria-hidden="true">+</span></button>
-          <div class="faq__a" id="faq-5"><div><p>Ingenting. Der er intet abonnement og intet gebyr pr. klik. Dit annoncebudget betaler du som i dag direkte til Google.</p></div></div>
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-5">Hvilke annoncer gælder det?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-5"><div><p>Dine Shopping-annoncer, også produkterne i Performance Max. Almindelige tekstannoncer påvirkes ikke. Hvor produkterne ellers kan blive vist, fx på YouTube, gennemgår vi med dig før skiftet.</p></div></div>
         </div>
         <div class="faq__item" data-reveal="6">
-          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-6">Hvorfor er det gratis?<span class="faq__icon" aria-hidden="true">+</span></button>
-          <div class="faq__a" id="faq-6"><div><p>Vi tjener penge på prissammenligningen på Webleads Shopping, hvor nogle af linkene er affiliatelinks, og ikke på CSS-tjenesten. Jo flere butikker der er med, jo bedre bliver sammenligningen. <a class="faq__more" href="https://shopping.webleads.dk" data-event="Spørgsmål: Se Webleads Shopping">Se Webleads Shopping →</a></p></div></div>
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-6">Hvilke lande gælder det?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-6"><div><p>Webleads Shopping er godkendt som CSS i Danmark, og vi arbejder på Sverige, Norge, Finland og Holland. I lande, hvor Webleads Shopping ikke er med endnu, kører dine annoncer som i dag. Sælger du til flere lande, gennemgår vi dem med dig før skiftet.</p></div></div>
         </div>
         <div class="faq__item" data-reveal="7">
-          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-7">Kommer mine produkter med i prissammenligningen?<span class="faq__icon" aria-hidden="true">+</span></button>
-          <div class="faq__a" id="faq-7"><div><p>Ja. Bruger du Webleads Shopping som CSS, kommer dine produkter med i prissammenligningen på shopping.webleads.dk, med link direkte til dine produktsider. Placeringen kan ikke købes, så rækkefølgen er den samme for alle butikker.</p></div></div>
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-7">Hvad koster det?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-7"><div><p>Ingenting. Der er intet abonnement og intet gebyr pr. klik. Dit annoncebudget betaler du som i dag direkte til Google.</p></div></div>
         </div>
         <div class="faq__item" data-reveal="8">
-          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-8">Kan jeg skifte tilbage?<span class="faq__icon" aria-hidden="true">+</span></button>
-          <div class="faq__a" id="faq-8"><div><p>Ja. Du kan til enhver tid vælge en anden CSS eller gå tilbage til Googles egen.</p></div></div>
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-8">Hvorfor er det gratis?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-8"><div><p>Vi tjener penge på prissammenligningen på Webleads Shopping, hvor nogle af linkene er affiliatelinks, og ikke på CSS-tjenesten. Jo flere butikker der er med, jo bedre bliver sammenligningen. <a class="faq__more" href="https://shopping.webleads.dk" data-event="Spørgsmål: Se Webleads Shopping">Se Webleads Shopping →</a></p></div></div>
         </div>
         <div class="faq__item" data-reveal="9">
-          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-9">Skal jeg skifte bureau for at bruge Webleads Shopping som CSS?<span class="faq__icon" aria-hidden="true">+</span></button>
-          <div class="faq__a" id="faq-9"><div><p>Nej. Det er din Merchant Center-konto, der bliver koblet på Webleads Shopping. Dine kampagner kan blive styret, som de bliver i dag.</p></div></div>
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-9">Kommer mine produkter med i prissammenligningen?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-9"><div><p>Ja. Bruger du Webleads Shopping som CSS, kommer dine produkter med i prissammenligningen på shopping.webleads.dk, med link direkte til dine produktsider. Placeringen kan ikke købes, så rækkefølgen er den samme for alle butikker.</p></div></div>
+        </div>
+        <div class="faq__item" data-reveal="10">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-10">Kan jeg skifte tilbage?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-10"><div><p>Ja. Du kan til enhver tid vælge en anden CSS eller gå tilbage til Googles egen.</p></div></div>
+        </div>
+        <div class="faq__item" data-reveal="11">
+          <button type="button" class="faq__q" aria-expanded="false" aria-controls="faq-11">Skal jeg skifte bureau for at bruge Webleads Shopping som CSS?<span class="faq__icon" aria-hidden="true">+</span></button>
+          <div class="faq__a" id="faq-11"><div><p>Nej. Det er din Merchant Center-konto, der bliver koblet på Webleads Shopping. Dine kampagner kan blive styret, som de bliver i dag. Vil du have os til at styre dem, er det vores service Google Shopping Ads. <a class="faq__more" href="/services/google-shopping-ads" data-event="Spørgsmål: Læs om Google Shopping Ads">Læs om Google Shopping Ads →</a></p></div></div>
         </div>
       </div>
     </section>

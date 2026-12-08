@@ -239,37 +239,42 @@ export const pages = [
     price: { amount: 'Gratis', pre: '', post: '', note: 'Intet abonnement · intet gebyr pr. klik · annoncebudgettet betaler du som i dag direkte til Google' },
     priceH2: ['Det er gratis.', 'Hele buddet tæller.'],
     cta: 'Kom i gang gratis',
+    // The short answers under the hero button (lib.hero → hero__note): what it takes, who approves, how long, the agency
+    ctaNote: 'Det kræver en Merchant Center-konto. Du godkender selv skiftet, det tager op til 14 dage, og dit bureau kan fortsætte.',
     priceLead: 'Det koster ikke noget at bruge Webleads Shopping som CSS: intet abonnement og intet gebyr pr. klik. Vi klarer skiftet, og dit annoncebudget betaler du som i dag direkte til Google.',
     items: [
       ['Tjek af din konto', 'Vi ser på din Merchant Center, dine kampagner og de lande, du sælger til.'],
-      ['Lande og placeringer', 'Vi tjekker, at alle de lande, du sælger til, er med, og hvor dine annoncer bliver vist.'],
-      ['Vi klarer skiftet', 'Vi sætter skiftet i gang, og du godkender det i din Merchant Center.'],
+      ['Lande og placeringer', 'Vi gennemgår, hvilke af dine lande Webleads Shopping dækker, og hvor dine annoncer bliver vist.'],
+      ['Vi klarer skiftet', 'Vi skal kun bruge dit Merchant Center-id. Vi sender anmodningen, og du godkender den i Merchant Center.'],
       ['Som regel samme kampagner', 'Som regel er din Google Ads-konto, dine kampagner og dit produktfeed de samme som i dag.'],
       ['Hele buddet tæller', 'Uden margin fra Googles egen CSS kommer hele dit bud med i auktionen.'],
       ['Shopping og Performance Max', 'Det gælder dine produktannoncer i både Shopping og Performance Max.'],
-      ['Bud og mål', 'Vi justerer bud og mål, så fordelen giver lavere klikpris, flere klik eller lidt af begge.'],
+      ['Råd om bud og mål', 'Vi siger til, hvis bud og mål bør justeres efter skiftet. Du eller dit bureau bestemmer, om de ændres.'],
       ['Måling før og efter', 'Fordelen står ikke på fakturaen, så vi måler klikpris, klik og salg før og efter.']
     ],
     steps: [
-      ['Tjek', 'Vi ser på din konto, dine lande og dit budget og siger ærligt, om det kan betale sig.', '?'],
-      ['Skift', 'Vi kobler din Merchant Center på Webleads Shopping, og du godkender skiftet.', '%'],
-      ['Opfølgning', 'Vi sammenligner klikpris, klik og salg før og efter og sender dig tallene.', '↓']
+      ['Tjek', 'Skriv til os. Vi ser på din konto, dine lande og dit budget og siger ærligt, om det kan betale sig.', '?'],
+      ['Skift', 'Du sender os dit Merchant Center-id. Vi sender en anmodning fra vores CSS Center, og du godkender den i Merchant Center. Skiftet træder i kraft inden for op til 14 dage.', '%'],
+      ['Opfølgning', 'Når skiftet er gennemført, står der »Af Webleads Shopping« under dine annoncer. Vi sammenligner klikpris, klik og salg før og efter og sender dig tallene.', '↓']
     ],
+    flow: { kicker: 'Sådan foregår skiftet', h2: ['Tre trin.', 'Du godkender selv.'], lead: 'Som regel kører dine kampagner videre, mens skiftet sker.', end: 'Af Webleads Shopping' },
     faqs: [
       ['Hvad er en CSS?', 'CSS står for Comparison Shopping Service, på dansk en prissammenligningstjeneste. Efter EU’s sag mod Google i 2017 bliver Shopping-annoncer i Danmark altid vist gennem en CSS. Har du ikke valgt en anden, er det Googles egen, Google Shopping. Webleads har sin egen CSS, Webleads Shopping, som du kan vælge i stedet.', ['https://shopping.webleads.dk', 'Se Webleads Shopping']],
+      ['Hvad kræver det?', 'En Google Merchant Center-konto, og at du annoncerer med Shopping-annoncer eller Performance Max i Danmark eller vil gøre det. Du behøver ikke købe andet hos os eller skifte bureau. Har du flere webshops med hver sin Merchant Center-konto, sender du os id’et for hver af dem.'],
+      ['Hvilken adgang skal I have?', 'Til skiftet skal vi kun bruge dit Merchant Center-id. Vi får ikke adgang til din Google Ads-konto eller dine kunder. I vores CSS Center kan vi se status og samlede tal for de Merchant Center-konti, der er koblet på Webleads Shopping. Skal vi tjekke dine kampagner og måle før og efter, deler du tallene fra Google Ads med os.'],
       ['Hvorfor bliver klikket billigere?', 'Googles egen CSS, Google Shopping, trækker en fast procentdel fra dit bud, før det kommer med i auktionen. Med Webleads Shopping tæller hele buddet, så det samme klik kan blive billigere, eller du kan få flere klik for samme budget. Google oplyser ikke procentdelen, men branchen anslår den til op til ca. 20%.'],
       ['Skal jeg lave mine kampagner om?', 'Som regel ikke. Vi kobler den Merchant Center-konto, du har i dag, på Webleads Shopping, så din Google Ads-konto, dine kampagner og dit feed er de samme. Kræver det en ny konto, siger vi det, før vi går i gang.'],
       ['Hvilke annoncer gælder det?', 'Dine Shopping-annoncer, også produkterne i Performance Max. Almindelige tekstannoncer påvirkes ikke. Hvor produkterne ellers kan blive vist, fx på YouTube, gennemgår vi med dig før skiftet.'],
-      ['Gælder det i alle lande?', 'Det gælder i Danmark og en række andre lande i Europa, fx Sverige, Norge og Tyskland. Uden for de lande giver det ingen fordel. Sælger du til flere lande, tjekker vi, at de alle er med.'],
+      ['Hvilke lande gælder det?', 'Webleads Shopping er godkendt som CSS i Danmark, og vi arbejder på Sverige, Norge, Finland og Holland. I lande, hvor Webleads Shopping ikke er med endnu, kører dine annoncer som i dag. Sælger du til flere lande, gennemgår vi dem med dig før skiftet.'],
       ['Hvad koster det?', 'Ingenting. Der er intet abonnement og intet gebyr pr. klik. Dit annoncebudget betaler du som i dag direkte til Google.'],
       ['Hvorfor er det gratis?', 'Vi tjener penge på prissammenligningen på Webleads Shopping, hvor nogle af linkene er affiliatelinks, og ikke på CSS-tjenesten. Jo flere butikker der er med, jo bedre bliver sammenligningen.', ['https://shopping.webleads.dk', 'Se Webleads Shopping']],
       ['Kommer mine produkter med i prissammenligningen?', 'Ja. Bruger du Webleads Shopping som CSS, kommer dine produkter med i prissammenligningen på shopping.webleads.dk, med link direkte til dine produktsider. Placeringen kan ikke købes, så rækkefølgen er den samme for alle butikker.'],
       ['Kan jeg skifte tilbage?', 'Ja. Du kan til enhver tid vælge en anden CSS eller gå tilbage til Googles egen.'],
-      ['Skal jeg skifte bureau for at bruge Webleads Shopping som CSS?', 'Nej. Det er din Merchant Center-konto, der bliver koblet på Webleads Shopping. Dine kampagner kan blive styret, som de bliver i dag.']
+      ['Skal jeg skifte bureau for at bruge Webleads Shopping som CSS?', 'Nej. Det er din Merchant Center-konto, der bliver koblet på Webleads Shopping. Dine kampagner kan blive styret, som de bliver i dag. Vil du have os til at styre dem, er det vores service Google Shopping Ads.', ['/services/google-shopping-ads', 'Læs om Google Shopping Ads']]
     ],
     contact: 'Fortæl os om din webshop, så ser vi, om det kan betale sig, og svarer inden for 24 timer.',
     placeholder: 'Hvilken webshop har du, og hvad bruger du på Google Shopping om måneden?',
-    layout: ['showcase', 'compare', 'band', 'faq', 'grid'],
+    layout: ['showcase', 'compare', 'band', 'timeline', 'faq', 'grid'],
     compare: {
       h2: ['Samme annoncer.', 'Billigere klik.'],
       lead: 'Det eneste, der skifter, er den CSS, dine annoncer bliver vist gennem.',

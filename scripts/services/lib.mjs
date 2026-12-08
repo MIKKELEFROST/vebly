@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, services, pages, front, segments, groups, short } from './data.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const V = { css: '20261109a', js: '20261109a' };
+export const V = { css: '20261208a', js: '20261109a' };
 export const GENERATED = '<!-- Genereret af scripts/services/build.mjs (indhold i scripts/services/). Ret der, ikke her. -->';
 
 /* What the visitor sells: the tabs above the menu (data.mjs → segments, assets/js/segment.js) */
@@ -260,7 +260,8 @@ export function hero(p) {
         <div class="hero__ctas" data-reveal="4">
           <a href="#kontakt" class="btn btn--dark" data-magnet data-burst data-roll data-event="Hero: ${esc(p.cta)}">${esc(p.cta)}</a>
           <a href="${p.more[1]}" class="hero__more" data-event="Hero: ${esc(p.more[0])}">${esc(p.more[0])} <span>↓</span></a>
-        </div>
+        </div>${p.ctaNote ? `
+        <p class="hero__note" data-reveal="4">${esc(p.ctaNote)}</p>` : ''}
         ${TRUST}
       </div>
     </section>`;
