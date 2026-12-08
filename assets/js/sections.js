@@ -95,7 +95,7 @@ $$('[data-tl]').forEach(sec => {
   }, 0.35);
 });
 
-/* ---------- trend: the line draws itself; a crosshair with the week's number on hover, tap and arrow keys ---------- */
+/* ---------- trend: the line draws itself, the bars grow; a crosshair with the week's number on hover, tap and arrow keys ---------- */
 $$('[data-cpc]').forEach(sec => {
   const plot = $('[data-cpc-plot]', sec), svg = $('.sx-cpc__svg', sec), cross = $('[data-cpc-cross]', sec);
   const d = plot.dataset, vals = d.values.split(',').map(Number), names = d.names.split('|'), at = +d.at, max = +d.max, n = vals.length;
@@ -129,7 +129,9 @@ $$('[data-cpc]').forEach(sec => {
   });
 
   if (!motion) return sec.classList.add('is-done');
-  const items = $$('.sx-cpc__val, .sx-cpc__dot, .sx-cpc__mark, .sx-cpc__pill', plot).map(el => ({ el, x: parseFloat(el.style.left) / 100 }));
+  const res = $('[data-cpc-res]', sec);
+  if (res) inView(res, () => res.classList.add('is-in'), 0.35);
+  const items = $$('.sx-cpc__val, .sx-cpc__dot, .sx-cpc__mark, .sx-cpc__pill, .sx-cpc__avg', plot).map(el => ({ el, x: parseFloat(el.style.left) / 100 }));
   inView(plot, () => {
     const t0 = performance.now(), dur = 2400;
     const frame = t => {

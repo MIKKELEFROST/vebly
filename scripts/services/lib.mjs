@@ -665,20 +665,29 @@ export function timeline(p) {
     </section>`;
 }
 
-// trend: one number over time with a moment that changes it, fx the click price before and after a switch.
-// A made-up example, so it always carries the Eksempel tag and the page's own small print (p.trend.note).
-// The line is an SVG stretched over the plot (vector-effect keeps it 2px); dots, labels and the marker are
-// HTML placed in % on top, so the text never stretches. sections.js draws it in and adds the crosshair.
+// trend: one number over time with a moment that changes it: the average click price, week by week, before and
+// after the switch, and what the same budget buys (clicks) at each average. A made-up example, so it always
+// carries the Eksempel tag and the page's own small print (p.trend.note). The line is an SVG stretched over the
+// plot (vector-effect keeps it 2px); dots, labels and the marker are HTML placed in % on top, so the text never
+// stretches. sections.js draws it in, grows the bars and adds the crosshair; main.js counts the numbers up.
 export function trend(p) {
-  const t = p.trend, v = t.values, n = v.length, at = t.switchAt - 1;
+  const t = p.trend, v = t.values, n = v.length, at = t.switchAt - 1, from = t.settled - 1;
   const X = i => +(i / (n - 1) * 100).toFixed(2), Y = x => +((1 - x / t.max) * 100).toFixed(2);
-  const num = x => x.toFixed(2).replace('.', ',');
+  const num = x => x.toFixed(2).replace('.', ','), int = x => Math.round(x).toLocaleString('da-DK');
   const pts = (a, b) => v.slice(a, b).map((x, j) => `${X(a + j)},${Y(x)}`).join(' ');
-  const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  // The labels say "Gns. 5,00 kr." and "Gns. 4,00 kr.": the made-up weeks must really average that
+  const [a0, a1] = t.avg;
+  if (Math.abs(mean(v.slice(0, at + 1)) - a0) > 0.005 || Math.abs(mean(v.slice(from)) - a1) > 0.005) throw new Error(`${p.slug}: trend.values passer ikke med trend.avg`);
+  const c0 = t.budget / a0, c1 = t.budget / a1, w = c0 / c1;
   const ticks = []; for (let k = 0; k <= t.max; k += t.step) ticks.push(k);
   const weeks = [1, ...t.xTicks, n];
   const phase = i => i <= at ? t.names[0] : t.names[1];
-  const lbl = `${t.kicker}. ${t.names[0]}: ${t.labels[0]} pr. klik i uge 1 til ${t.switchAt}. ${t.marker} i uge ${t.switchAt}. ${t.names[1]}: ${t.labels[1]} pr. klik fra uge ${t.settled}. Eksempel med opdigtede tal.`;
+  const lbl = `${t.sub}. ${t.names[0]}: gennemsnitligt ${num(a0)} ${t.unit} pr. klik i uge 1 til ${t.switchAt}. ${t.marker} i uge ${t.switchAt}. ${t.names[1]}: gennemsnitligt ${num(a1)} ${t.unit} pr. klik fra uge ${t.settled}. Eksempel med opdigtede tal.`;
+  const bar = (cls, name, avg, clicks, wd) => `<li class="sx-cpc__bar${cls}" style="--w:${wd.toFixed(3)}">
+                <span class="sx-cpc__bar-l"><i class="sx-cpc__key${cls ? ' sx-cpc__key--b' : ''}"></i>${esc(name)} · ${num(avg)} ${esc(t.unit)} pr. klik</span>
+                <span class="sx-cpc__bar-t"><span class="sx-cpc__bar-f"></span><b><span data-count>${int(clicks)}</span> klik</b></span>
+              </li>`;
   return `<section id="kurve" class="sx sx-cpc" data-sec="kurve" data-cpc>
       <div class="sec-head" data-reveal="0">
         <div class="sec-head__title">
@@ -687,7 +696,7 @@ export function trend(p) {
         </div>
         ${lead(t.lead)}
       </div>
-      <figure class="sx-cpc__fig" data-reveal="1" style="--sw:${X(at) / 100}">
+      <figure class="sx-cpc__fig" data-reveal="1">
         <div class="sx-cpc__top">
           <span class="tag-eks">Eksempel</span>
           <ul class="sx-cpc__keys">
@@ -695,6 +704,7 @@ export function trend(p) {
             <li><i class="sx-cpc__key sx-cpc__key--b"></i>${esc(t.names[1])}</li>
           </ul>
         </div>
+        <p class="sx-cpc__sub">${esc(t.sub)}</p>
         <div class="sx-cpc__chart">
           <div class="sx-cpc__y" aria-hidden="true">
             ${ticks.map(k => `<span style="top:${Y(k)}%">${k} ${esc(t.unit)}</span>`).join('')}
@@ -702,6 +712,8 @@ export function trend(p) {
           <div class="sx-cpc__plot" data-cpc-plot tabindex="0" role="img" aria-label="${esc(lbl)}"
                data-values="${v.join(',')}" data-names="${esc(t.names.join('|'))}" data-at="${at}" data-max="${t.max}" data-unit="${esc(t.unit)}">
             ${ticks.map(k => `<i class="sx-cpc__grid${k === 0 ? ' is-base' : ''}" style="top:${Y(k)}%"></i>`).join('')}
+            <i class="sx-cpc__avg" style="left:0;width:${X(at)}%;top:${Y(a0)}%"></i>
+            <i class="sx-cpc__avg sx-cpc__avg--b" style="left:${X(from)}%;right:0;top:${Y(a1)}%"></i>
             <svg class="sx-cpc__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <polyline class="sx-cpc__line" points="${pts(0, at + 1)}"></polyline>
               <polyline class="sx-cpc__line sx-cpc__line--b" points="${pts(at, n)}"></polyline>
@@ -710,19 +722,35 @@ export function trend(p) {
             <span class="sx-cpc__pill" style="left:${X(at)}%" aria-hidden="true"><i></i>${esc(t.marker)}</span>
             <span class="sx-cpc__dot" style="left:${X(at)}%;top:${Y(v[at])}%" aria-hidden="true"></span>
             <span class="sx-cpc__dot sx-cpc__dot--b" style="left:100%;top:${Y(v[n - 1])}%" aria-hidden="true"></span>
-            <span class="sx-cpc__val" style="left:${X((at - 1) / 2)}%;top:${Y(avg(v.slice(0, at + 1)))}%" aria-hidden="true">${esc(t.labels[0])}</span>
-            <span class="sx-cpc__val sx-cpc__val--b" style="left:100%;top:${Y(v[n - 1])}%" aria-hidden="true">${esc(t.labels[1])}</span>
+            <span class="sx-cpc__val" style="left:0%;top:${Y(a0)}%" aria-hidden="true">Gns. ${num(a0)} ${esc(t.unit)}<span class="sx-cpc__long"> pr. klik</span></span>
+            <span class="sx-cpc__val sx-cpc__val--b" style="left:100%;top:${Y(a1)}%" aria-hidden="true">Gns. ${num(a1)} ${esc(t.unit)}<span class="sx-cpc__long"> pr. klik</span></span>
             <div class="sx-cpc__cross" data-cpc-cross aria-hidden="true"><i></i><span class="sx-cpc__hdot"></span><div class="sx-cpc__tip"><b data-cpc-v></b><span data-cpc-w></span></div></div>
           </div>
           <div class="sx-cpc__x" aria-hidden="true">
-            ${weeks.map(w => `<span style="left:${X(w - 1)}%">Uge ${w}</span>`).join('')}
+            ${weeks.map(wk => `<span style="left:${X(wk - 1)}%">Uge ${wk}</span>`).join('')}
+          </div>
+        </div>
+        <div class="sx-cpc__res" data-cpc-res>
+          <div class="sx-cpc__res-main">
+            <h3 class="sx-cpc__res-h">Flere klik for samme budget</h3>
+            <p class="sx-cpc__res-sub">Budget: ${int(t.budget)} kr. ${esc(t.period)}</p>
+            <ul class="sx-cpc__bars">
+              ${bar('', t.names[0], a0, c0, w)}
+              ${bar(' is-b', t.names[1], a1, c1, 1)}
+            </ul>
+          </div>
+          <div class="sx-cpc__gain">
+            <small>Op til</small>
+            <strong>+<span data-count>${int(c1 - c0)}</span></strong>
+            <span>flere klik ${esc(t.period)} for samme budget</span>
+            <p>${esc(t.gain)}</p>
           </div>
         </div>
         <figcaption class="sx-cpc__note">${esc(t.note)}</figcaption>
         <details class="sx-cpc__table">
           <summary>Se tallene</summary>
           <table>
-            <thead><tr><th scope="col">Uge</th><th scope="col">Klikpris</th><th scope="col">CSS</th></tr></thead>
+            <thead><tr><th scope="col">Uge</th><th scope="col">Gns. klikpris</th><th scope="col">CSS</th></tr></thead>
             <tbody>${v.map((x, i) => `<tr><td>${i + 1}</td><td>${num(x)} ${esc(t.unit)}</td><td>${esc(phase(i))}${i === at ? ` · ${esc(t.marker)}` : ''}</td></tr>`).join('')}</tbody>
           </table>
         </details>
