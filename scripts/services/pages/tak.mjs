@@ -18,7 +18,8 @@ export default function ({ lib, data, showcase }) {
   const own = showcase('tak');
 
   // What the visitor wrote to us about, by the end of the address (/tak/meta-ads → Meta Ads)
-  const names = Object.fromEntries(data.services.map(s => [s.slug, s.t]));
+  // and the articles under /viden, by the service they are about
+  const names = { ...Object.fromEntries(data.services.map(s => [s.slug, s.t])), 'historien-om-google-css': 'Google CSS' };
 
   const u = `${data.SITE}/tak`;
   const title = 'Tak for din besked · Webleads';

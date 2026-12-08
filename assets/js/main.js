@@ -346,11 +346,12 @@ if ('IntersectionObserver' in window) {
   if (odo) priceSeen.observe(odo);
 }
 
-// The page a form is on, as the end of its thank-you address: / → forside, /services/meta-ads → meta-ads
+// The page a form is on, as the end of its thank-you address: / → forside, /services/meta-ads → meta-ads,
+// /viden/historien-om-google-css → historien-om-google-css
 const takSide = () => {
   const p = location.pathname.replace(/\/+$/, '').toLowerCase();
   if (!p) return 'forside';
-  const m = p.match(/^\/services\/([a-z0-9-]{1,40})$/) || p.match(/^\/([a-z0-9-]{1,40})$/);
+  const m = p.match(/^\/(?:services|viden)\/([a-z0-9-]{1,40})$/) || p.match(/^\/([a-z0-9-]{1,40})$/);
   return m ? m[1] : 'andet';
 };
 
