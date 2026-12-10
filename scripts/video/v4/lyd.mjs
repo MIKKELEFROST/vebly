@@ -3,7 +3,7 @@
 // Usage: node scripts/video/v3/lyd.mjs out.wav
 import { writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-const SR = 48000, DUR = 20, N = SR * DUR;
+const SR = 48000, DUR = +(process.argv[4] || 20), N = SR * DUR;
 const L = new Float32Array(N), R = new Float32Array(N), VL = new Float32Array(N), VR = new Float32Array(N); // dry + reverb send
 let OFF = 0; let seed = 7; const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 * 2 - 1; };
 const TAU = Math.PI * 2, hz = n => 440 * 2 ** ((n - 69) / 12);
@@ -167,6 +167,22 @@ const scores = {
     groove(11.0, 1, true); pop(11.3, 76, .8); bell(11.75, 81, .5);
     riser(12.3, .68, .8);
     at(-.5, sec.gratis); at(-.5, sec.logo);
+  },
+  // udkast 4: bed under the voice-over. Sparse, SFX on the moves, room for speech
+  u4: () => {
+    arp(0, 12, .35); for (let i = 0; i < 8; i++) pop(.05 + i * .07, 74 + (i * 5) % 12, .2, i / 4 - 1);
+    whoosh(0, 1.4, .4, 400, 2400, -.8, .3); whoosh(1.45, .5, .4, 2500, 6000, .2, .5); click(1.95, .8);
+    whoosh(2.95, .8, .6, 4000, 300); impact(3.0, .5, .3);
+    beat(3.0, 7.0, 38, .45); for (let i = 0, t = 3.8; t < 4.6; i++, t += .03 + i * .004) click(t, .25, Math.sin(i) * .4);
+    impact(4.5, .6, .7); pop(4.45, 84, .5); whoosh(5.75, .45, .4, 2500, 6000, -.5, -.2); click(6.2, .7);
+    whoosh(7.25, .6, .8, 500, 5000, 0, 0); impact(7.75, .5, .2);
+    pad(7.7, [38, 45, 50, 53], 5.4, .7, .03); for (let t = 8.0; t < 13.0; t += 1) { kick(t, .5); bass(t, 26, .7, .5); hat(t + .5, .35, .05); }
+    whoosh(7.9, .5, .35, 2500, 6000, -.5, -.3); click(8.4, .7, -.4); glide(8.2, .7, 50, 62, .5);
+    pop(9.8, 70, .7, .4); riser(9.9, .5, .5); glitch(10.45, .3, .7); impact(10.45, .9, .6); for (let i = 0; i < 7; i++) click(10.5 + i * .05, .4 - i * .04, Math.sin(i * 2));
+    whoosh(11.2, .5, .4, 800, 4000, .4, .4); click(11.7, .6, .4);
+    riser(12.5, .5, .6); whoosh(12.9, .6, .7, 400, 4000, -.8, -.2); pop(13.7, 81, .8, -.3); click(13.7, .9, -.3); bell(13.75, 86, .5, -.3);
+    beat(13.0, 15.5, 38, .5); glide(14.1, .5, 57, 74, .7); impact(14.6, .5, .8); bell(15.05, 88, .6, .3); clap(15.05, .6);
+    at(2.1, sec.gratis); at(2.1, sec.logo);
   },
 };
 (scores[process.argv[3] || 'v3'])();
